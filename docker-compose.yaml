@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: document_postgres
+    environment:
+      POSTGRES_USER: userpg
+      POSTGRES_PASSWORD: passwordpg
+      POSTGRES_DB: documents_db
+    ports:
+      - "5555:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+  postgres_registry:
+    image: postgres:15
+    container_name: registry_postgres
+    environment:
+      POSTGRES_USER: userpg1
+      POSTGRES_PASSWORD: passwordpg1
+      POSTGRES_DB: registry_db
+    ports:
+      - "5556:5432"
+    volumes:
+      - postgres-registry-data:/var/lib/postgresql/data
+
+volumes:
+  postgres-data:
+  postgres-registry-data:

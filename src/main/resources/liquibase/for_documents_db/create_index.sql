@@ -1,0 +1,1 @@
+CREATE INDEX idx_documents_status_author_created_at ON documents (status, author, created_at);

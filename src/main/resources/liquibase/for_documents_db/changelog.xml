@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.3.xsd">
+
+    <changeSet id="1" author="Roman">
+        <createTable tableName="documents">
+            <column name="id" type="BIGSERIAL">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="number" type="VARCHAR(50)">
+                <constraints unique="true" nullable="false"/>
+            </column>
+            <column name="author" type="VARCHAR(100)"/>
+            <column name="title" type="VARCHAR(255)"/>
+            <column name="status" type="VARCHAR(10)"/>
+            <column name="created_at" type="TIMESTAMP" defaultValueDate="CURRENT_TIMESTAMP"/>
+            <column name="updated_at" type="TIMESTAMP" defaultValueDate="CURRENT_TIMESTAMP"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="2" author="Roman">
+        <createTable tableName="history">
+            <column name="id" type="BIGSERIAL">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="document_id" type="BIGINT"/>
+            <column name="performed_by" type="VARCHAR(100)"/>
+            <column name="action_date" type="TIMESTAMP" defaultValueDate="CURRENT_TIMESTAMP"/>
+            <column name="old_action" type="VARCHAR(10)"/>
+            <column name="new_action" type="VARCHAR(10)"/>
+            <column name="comment" type="TEXT"/>
+        </createTable>
+        <addForeignKeyConstraint
+                baseTableName="history"
+                baseColumnNames="document_id"
+                referencedTableName="documents"
+                referencedColumnNames="id"
+                constraintName="fk_history_document"/>
+    </changeSet>
+
+    <changeSet id="3" author="Roman">
+        <sqlFile
+                path="classpath:liquibase/for_documents_db/create_index.sql"
+                relativeToChangelogFile="false"
+                endDelimiter=";"
+                splitStatements="true"/>
+    </changeSet>
+
+    <!--    <changeSet id="3" author="Roman">-->
+    <!--        <createIndex indexName="idx_documents_status" tableName="documents">-->
+    <!--            <column name="status"/>-->
+    <!--        </createIndex>-->
+    <!--        <createIndex indexName="idx_documents_author" tableName="documents">-->
+    <!--            <column name="author"/>-->
+    <!--        </createIndex>-->
+    <!--        <createIndex indexName="idx_documents_created_at" tableName="documents">-->
+    <!--            <column name="created_at"/>-->
+    <!--        </createIndex>-->
+    <!--        <createIndex indexName="idx_documents_updated_at" tableName="documents">-->
+    <!--            <column name="updated_at"/>-->
+    <!--        </createIndex>-->
+    <!--    </changeSet>-->
+
+</databaseChangeLog>
